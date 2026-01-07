@@ -1,0 +1,671 @@
+﻿[Property]
+IsReady
+[PropertyType]
+BYTE
+[PropertyDescription]
+Gets whether WebView2 is fully initialized and ready.
+
+[Property]
+LastError
+[PropertyType]
+STRING
+[PropertyDescription]
+Gets the last error message.
+
+[Property]
+Source
+[PropertyType]
+STRING
+[PropertyDescription]
+Gets the current source URL.
+
+[Property]
+DatabasePath
+[PropertyType]
+STRING
+[PropertyDescription]
+Gets or sets the database connection string for SQLite.
+
+[Property]
+ColumnsJson
+[PropertyType]
+STRING
+[PropertyDescription]
+Gets or sets the JSON data for the Kanban board columns. Format: [{"id": "todo", "title": "To Do"}, {"id": "inprogress", "title": "In Progress"}, {"id": "done", "title": "Done"}]
+
+[Property]
+CardsJson
+[PropertyType]
+STRING
+[PropertyDescription]
+Gets or sets the JSON data for the Kanban cards. Format: [{"id": 1, "title": "Task 1", "column": "todo", "priority": "high", "color": "#ff0000", "dueDate": "2025-12-31"}]
+
+[Property]
+SwimlanesJson
+[PropertyType]
+STRING
+[PropertyDescription]
+Gets or sets the JSON data for swimlanes. Format: [{"id": "frontend", "title": "Frontend"}, {"id": "backend", "title": "Backend"}]
+
+[Property]
+SwimlanesEnabled
+[PropertyType]
+BYTE
+[PropertyDescription]
+Gets or sets whether swimlanes are enabled.
+
+[Property]
+SelectedCardId
+[PropertyType]
+LONG
+[PropertyDescription]
+Gets the currently selected card ID, or 0 if none selected.
+
+[Property]
+CurrentBoardId
+[PropertyType]
+STRING
+[PropertyDescription]
+Gets the current board ID.
+
+[Property]
+CurrentBoardName
+[PropertyType]
+STRING
+[PropertyDescription]
+Gets the current board name.
+
+[Property]
+BoardsJson
+[PropertyType]
+STRING
+[PropertyDescription]
+Gets JSON array of all boards in the database. Format: [{"id": "...", "name": "...", "isDefault": true}, ...]
+
+[Property]
+BoardCount
+[PropertyType]
+LONG
+[PropertyDescription]
+Gets the total count of boards in the database.
+
+[Method]
+Navigate
+[MethodDescription]
+Navigate to a URL.
+[Parameter]
+url
+[ParameterType]
+STRING
+[ParameterDescription]
+The URL to navigate to
+
+[Method]
+Refresh
+[MethodDescription]
+Refresh the current page.
+
+[Method]
+ExecuteScript
+[MethodDescription]
+Execute JavaScript code in the current page.
+[Parameter]
+script
+[ParameterType]
+STRING
+[ParameterDescription]
+The JavaScript code to execute
+
+[Method]
+PostMessage
+[MethodDescription]
+Post a message to JavaScript. JavaScript can receive via: window.chrome.webview.addEventListener('message', handler)
+[Parameter]
+message
+[ParameterType]
+STRING
+[ParameterDescription]
+The message to send (string or JSON)
+
+[Method]
+About
+[MethodDescription]
+Displays control name and version information in a MessageBox.
+
+[Method]
+LoadBoard
+[MethodDescription]
+Loads the Kanban board with the current columns and cards data.
+
+[Method]
+AddCard
+[MethodDescription]
+Adds a new card to the specified column.
+[Parameter]
+title
+[ParameterType]
+STRING
+[ParameterDescription]
+Card title
+[Parameter]
+columnId
+[ParameterType]
+STRING
+[ParameterDescription]
+Column ID to add the card to
+[Parameter]
+priority
+[ParameterType]
+STRING
+[ParameterDescription]
+Priority: "low", "normal", or "high"
+[Parameter]
+color
+[ParameterType]
+STRING
+[ParameterDescription]
+Card color in hex format (e.g., "#ff0000")
+
+[Method]
+RemoveCard
+[MethodDescription]
+Removes a card by its ID.
+[Parameter]
+cardId
+[ParameterType]
+LONG
+[ParameterDescription]
+The ID of the card to remove
+
+[Method]
+UpdateCard
+[MethodDescription]
+Updates a card's properties.
+[Parameter]
+cardId
+[ParameterType]
+LONG
+[ParameterDescription]
+The ID of the card to update
+[Parameter]
+title
+[ParameterType]
+STRING
+[ParameterDescription]
+New title (or empty to keep current)
+[Parameter]
+priority
+[ParameterType]
+STRING
+[ParameterDescription]
+New priority (or empty to keep current)
+[Parameter]
+color
+[ParameterType]
+STRING
+[ParameterDescription]
+New color (or empty to keep current)
+[Parameter]
+dueDate
+[ParameterType]
+STRING
+[ParameterDescription]
+New due date in ISO format (or empty to keep current)
+
+[Method]
+MoveCard
+[MethodDescription]
+Moves a card to a different column.
+[Parameter]
+cardId
+[ParameterType]
+LONG
+[ParameterDescription]
+The ID of the card to move
+[Parameter]
+targetColumnId
+[ParameterType]
+STRING
+[ParameterDescription]
+The target column ID
+[Parameter]
+targetIndex
+[ParameterType]
+LONG
+[ParameterDescription]
+The position within the column (0-based)
+
+[Method]
+LoadCardsFromDatabase
+[MethodDescription]
+Loads cards from the SQLite database. Requires DatabasePath to be set.
+[Parameter]
+tableName
+[ParameterType]
+STRING
+[ParameterDescription]
+The table name containing card data
+
+[Method]
+SaveCardsToDatabase
+[MethodDescription]
+Saves all cards to the SQLite database. Requires DatabasePath to be set.
+[Parameter]
+tableName
+[ParameterType]
+STRING
+[ParameterDescription]
+The table name to save card data
+
+[Method]
+GetCardJson
+[MethodDescription]
+Gets a card's data as JSON by its ID.
+[Parameter]
+cardId
+[ParameterType]
+LONG
+[ParameterDescription]
+The card ID
+
+[Method]
+FilterByPriority
+[MethodDescription]
+Filters cards by priority.
+[Parameter]
+priority
+[ParameterType]
+STRING
+[ParameterDescription]
+Priority to filter by ("all", "low", "normal", "high")
+
+[Method]
+ClearFilters
+[MethodDescription]
+Clears all filters and shows all cards.
+
+[Method]
+SetCardSwimlane
+[MethodDescription]
+Sets a card's swimlane.
+[Parameter]
+cardId
+[ParameterType]
+LONG
+[ParameterDescription]
+The card ID
+[Parameter]
+swimlaneId
+[ParameterType]
+STRING
+[ParameterDescription]
+The swimlane ID
+
+[Method]
+SetDatabaseConnection
+[MethodDescription]
+Sets the database connection parameters for SQLite.
+[Parameter]
+databasePath
+[ParameterType]
+STRING
+[ParameterDescription]
+Path to the SQLite database file
+[Parameter]
+password
+[ParameterType]
+STRING
+[ParameterDescription]
+Optional password for encrypted databases
+
+[Method]
+TestDatabaseConnection
+[MethodDescription]
+Tests the database connection.
+
+[Method]
+LoadDatabase
+[MethodDescription]
+Loads the Kanban board from a SQLite database file. Creates the database and KanbanCards table if they don't exist.
+[Parameter]
+filename
+[ParameterType]
+STRING
+[ParameterDescription]
+Path to the SQLite database file
+
+[Method]
+SaveDatabase
+[MethodDescription]
+Saves all cards to the currently loaded database. Requires LoadDatabase to be called first.
+
+[Method]
+AddColumn
+[MethodDescription]
+Adds a new column to the board at the specified index.
+[Parameter]
+id
+[ParameterType]
+STRING
+[ParameterDescription]
+Unique column ID (or null to auto-generate)
+[Parameter]
+title
+[ParameterType]
+STRING
+[ParameterDescription]
+Column title
+[Parameter]
+insertIndex
+[ParameterType]
+LONG
+[ParameterDescription]
+Index to insert at (-1 to append at end)
+
+[Method]
+UpdateColumn
+[MethodDescription]
+Updates a column's settings from a JSON object.
+[Parameter]
+columnId
+[ParameterType]
+STRING
+[ParameterDescription]
+The column ID to update
+[Parameter]
+settingsJson
+[ParameterType]
+STRING
+[ParameterDescription]
+JSON with properties to update (title, wipLimit, headerColor, headerTextColor, isCollapsed, description)
+
+[Method]
+RemoveColumn
+[MethodDescription]
+Removes a column from the board. Fails if the column contains any cards.
+[Parameter]
+columnId
+[ParameterType]
+STRING
+[ParameterDescription]
+The column ID to remove
+
+[Method]
+GetColumnJson
+[MethodDescription]
+Gets a column's data as JSON.
+[Parameter]
+columnId
+[ParameterType]
+STRING
+[ParameterDescription]
+The column ID
+
+[Method]
+ReorderColumns
+[MethodDescription]
+Reorders columns based on a JSON array of column IDs.
+[Parameter]
+columnIdsJson
+[ParameterType]
+STRING
+[ParameterDescription]
+JSON array of column IDs in the new order
+
+[Method]
+SetColumnWipLimit
+[MethodDescription]
+Sets the WIP (Work In Progress) limit for a column.
+[Parameter]
+columnId
+[ParameterType]
+STRING
+[ParameterDescription]
+The column ID
+[Parameter]
+limit
+[ParameterType]
+LONG
+[ParameterDescription]
+The WIP limit (0 = unlimited)
+
+[Method]
+ToggleColumnCollapse
+[MethodDescription]
+Toggles a column's collapsed state.
+[Parameter]
+columnId
+[ParameterType]
+STRING
+[ParameterDescription]
+The column ID
+
+[Method]
+SwitchBoard
+[MethodDescription]
+Switches to a different board by ID. Loads all columns and cards for the specified board.
+[Parameter]
+boardId
+[ParameterType]
+STRING
+[ParameterDescription]
+The board ID to switch to
+
+[Method]
+CreateBoard
+[MethodDescription]
+Creates a new board with the specified name.
+[Parameter]
+name
+[ParameterType]
+STRING
+[ParameterDescription]
+Display name for the new board
+[Parameter]
+backgroundColor
+[ParameterType]
+STRING
+[ParameterDescription]
+Background color hex (e.g., "#ffffff")
+
+[Method]
+RenameBoard
+[MethodDescription]
+Renames an existing board.
+[Parameter]
+boardId
+[ParameterType]
+STRING
+[ParameterDescription]
+The board ID to rename
+[Parameter]
+newName
+[ParameterType]
+STRING
+[ParameterDescription]
+The new name
+
+[Method]
+DeleteBoard
+[MethodDescription]
+Deletes a board and all its columns and cards. Cannot delete the last remaining board.
+[Parameter]
+boardId
+[ParameterType]
+STRING
+[ParameterDescription]
+The board ID to delete
+
+[Method]
+GetBoardJson
+[MethodDescription]
+Gets a specific board's data as JSON.
+[Parameter]
+boardId
+[ParameterType]
+STRING
+[ParameterDescription]
+The board ID
+
+[Method]
+DuplicateBoard
+[MethodDescription]
+Duplicates an existing board with all its columns (optionally cards).
+[Parameter]
+sourceBoardId
+[ParameterType]
+STRING
+[ParameterDescription]
+The board to copy from
+[Parameter]
+newName
+[ParameterType]
+STRING
+[ParameterDescription]
+Name for the new board
+[Parameter]
+includeCards
+[ParameterType]
+BYTE
+[ParameterDescription]
+Whether to copy cards as well
+
+[Method]
+ReorderBoards
+[MethodDescription]
+Sets the display order for boards.
+[Parameter]
+boardIdsJson
+[ParameterType]
+STRING
+[ParameterDescription]
+JSON array of board IDs in desired order
+
+[Method]
+CreateLabel
+[MethodDescription]
+Creates a new label for the current board.
+[Parameter]
+name
+[ParameterType]
+STRING
+[ParameterDescription]
+Label name
+[Parameter]
+colorHex
+[ParameterType]
+STRING
+[ParameterDescription]
+Label color in hex format (e.g., "#ff0000")
+
+[Method]
+UpdateLabel
+[MethodDescription]
+Updates an existing label.
+[Parameter]
+labelId
+[ParameterType]
+STRING
+[ParameterDescription]
+The label ID to update
+[Parameter]
+name
+[ParameterType]
+STRING
+[ParameterDescription]
+New name (or empty to keep current)
+[Parameter]
+colorHex
+[ParameterType]
+STRING
+[ParameterDescription]
+New color (or empty to keep current)
+
+[Method]
+DeleteLabel
+[MethodDescription]
+Deletes a label and removes it from all cards.
+[Parameter]
+labelId
+[ParameterType]
+STRING
+[ParameterDescription]
+The label ID to delete
+
+[Method]
+AddLabelToCard
+[MethodDescription]
+Adds a label to a card.
+[Parameter]
+cardId
+[ParameterType]
+LONG
+[ParameterDescription]
+The card ID
+[Parameter]
+labelId
+[ParameterType]
+STRING
+[ParameterDescription]
+The label ID to add
+
+[Method]
+RemoveLabelFromCard
+[MethodDescription]
+Removes a label from a card.
+[Parameter]
+cardId
+[ParameterType]
+LONG
+[ParameterDescription]
+The card ID
+[Parameter]
+labelId
+[ParameterType]
+STRING
+[ParameterDescription]
+The label ID to remove
+
+[Method]
+GetLabelsJson
+[MethodDescription]
+Gets all labels for the current board as JSON.
+
+[Method]
+Search
+[MethodDescription]
+Searches cards by title, description, and label names. Cards that don't match the query will be dimmed.
+[Parameter]
+query
+[ParameterType]
+STRING
+[ParameterDescription]
+Search query string (case-insensitive)
+
+[Method]
+ClearSearch
+[MethodDescription]
+Clears the current search and shows all cards normally.
+
+[Method]
+GetOrderDetailsJson
+[MethodDescription]
+Gets complete order details for a card as JSON. Returns JSON with hasOrder boolean and full order data if exists. Includes customer, salesperson, items, and activity.
+[Parameter]
+cardId
+[ParameterType]
+STRING
+[ParameterDescription]
+The card ID to get order details for
+
+[Method]
+HasOrder
+[MethodDescription]
+Checks if an order exists for the given card ID.
+[Parameter]
+cardId
+[ParameterType]
+STRING
+[ParameterDescription]
+The card ID to check
+

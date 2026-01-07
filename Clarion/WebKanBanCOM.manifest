@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <assemblyIdentity
+      name="WebKanBanCOM"
+      version="1.0.62.0"
+      processorArchitecture="x86"
+      type="win32"/>
+
+  <clrClass
+      clsid="{27E8E11A-0304-4BE3-BBAE-DC7A44052BD3}"
+      progid="WebKanBanCOM.WebKanBanCOMControl"
+      threadingModel="Apartment"
+      name="WebKanBanCOM.WebKanBanCOMControl"
+      runtimeVersion="v4.0.30319">
+  </clrClass>
+
+  <file name="WebKanBanCOM.dll">
+     <typelib
+         tlbid="{9AC99447-6660-4ECF-A693-2D0A3E20BAED}"
+         version="1.0"
+         helpdir=""
+         resourceid="0"
+         flags="HASDISKIMAGE"/>
+  </file>
+</assembly>

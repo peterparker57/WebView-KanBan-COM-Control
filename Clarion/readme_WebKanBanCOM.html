@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebKanBanCOM - API Documentation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: #f7fafc;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        .content {
+            padding: 40px;
+        }
+        .info-box {
+            background: #ebf8ff;
+            border-left: 4px solid #4299e1;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .info-box strong {
+            color: #2c5282;
+        }
+        h2 {
+            color: #2d3748;
+            font-size: 1.8em;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        h3 {
+            color: #4a5568;
+            font-size: 1.3em;
+            margin: 25px 0 15px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 14px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        tr:hover {
+            background-color: #f7fafc;
+        }
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+        code {
+            background: #edf2f7;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            color: #2d3748;
+            border: 1px solid #e2e8f0;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        .badge-property {
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            color: white;
+        }
+        .badge-method {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+        }
+        .badge-event {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+            color: white;
+        }
+        .section-card {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #e2e8f0;
+        }
+        .tech-badge {
+            display: inline-block;
+            background: #2d3748;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+        li {
+            margin: 8px 0;
+            color: #4a5568;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+            text-align: center;
+            color: #718096;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>WebKanBan</h1>
+            <p class="subtitle">COM Control for Clarion Applications</p>
+        </div>
+        <div class="content">
+            <div class="info-box">
+                <strong>ProgID:</strong> <code>WebKanBanCOM.WebKanBan</code><br>
+                <strong>Assembly:</strong> <code>WebKanBanCOM.dll</code><br>
+                <strong>Type:</strong> Registration-Free COM (RegFree)
+            </div>
+
+            <div class="section-card">
+                <h3>Deployment Files</h3>
+                <p>This control package includes all necessary files for deployment:</p>
+                <ul>
+                    <li><code>WebKanBanCOM.dll</code> - The COM control library</li>
+                    <li><code>WebKanBanCOM.manifest</code> - RegFree COM registration</li>
+                    <li><code>WebKanBanCOM.details</code> - Control metadata</li>
+                    <li><code>WebKanBanCOM.events</code> - Event definitions</li>
+                    <li><code>WebKanBanCOM.methods</code> - Properties and methods reference</li>
+                </ul>
+            </div>
+
+            <h2>Properties</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+            <tr>
+                <td><span class="badge badge-property">DatabasePath</span></td>
+                <td><code>STRING</code></td>
+                <td>Gets or sets the database connection string for SQLite.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-property">ColumnsJson</span></td>
+                <td><code>STRING</code></td>
+                <td>Gets or sets the JSON data for the Kanban board columns. Format: [{"id": "todo", "title": "To Do"}, {"id": "inprogress", "title": "In Progress"}, {"id": "done", "title": "Done"}]</td>
+            </tr>            <tr>
+                <td><span class="badge badge-property">CardsJson</span></td>
+                <td><code>STRING</code></td>
+                <td>Gets or sets the JSON data for the Kanban cards. Format: [{"id": 1, "title": "Task 1", "column": "todo", "priority": "high", "color": "#ff0000", "dueDate": "2025-12-31"}]</td>
+            </tr>            <tr>
+                <td><span class="badge badge-property">SwimlanesJson</span></td>
+                <td><code>STRING</code></td>
+                <td>Gets or sets the JSON data for swimlanes. Format: [{"id": "frontend", "title": "Frontend"}, {"id": "backend", "title": "Backend"}]</td>
+            </tr>            <tr>
+                <td><span class="badge badge-property">SwimlanesEnabled</span></td>
+                <td><code>BYTE</code></td>
+                <td>Gets or sets whether swimlanes are enabled.</td>
+            </tr>
+                </tbody>
+            </table>
+
+            <h2>Methods</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Description</th>
+                        <th>Returns</th>
+                    </tr>
+                </thead>
+                <tbody>
+            <tr>
+                <td><span class="badge badge-method">Navigate(url STRING)</span></td>
+                <td>Navigate to a URL.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">Refresh()</span></td>
+                <td>Refresh the current page.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">ExecuteScript(script STRING)</span></td>
+                <td>Execute JavaScript code in the current page.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">PostMessage(message STRING)</span></td>
+                <td>Post a message to JavaScript. JavaScript can receive via: window.chrome.webview.addEventListener('message', handler)</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">About()</span></td>
+                <td>Displays control name and version information in a MessageBox.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">LoadBoard()</span></td>
+                <td>Loads the Kanban board with the current columns and cards data.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">AddCard(title STRING, columnId STRING, priority STRING, color STRING)</span></td>
+                <td>Adds a new card to the specified column.</td>
+                <td><code>LONG</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">RemoveCard(cardId LONG)</span></td>
+                <td>Removes a card by its ID.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">UpdateCard(cardId LONG, title STRING, priority STRING, color STRING, dueDate STRING)</span></td>
+                <td>Updates a card's properties.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">MoveCard(cardId LONG, targetColumnId STRING, targetIndex LONG)</span></td>
+                <td>Moves a card to a different column.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">LoadCardsFromDatabase(tableName STRING)</span></td>
+                <td>Loads cards from the SQLite database. Requires DatabasePath to be set.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">SaveCardsToDatabase(tableName STRING)</span></td>
+                <td>Saves all cards to the SQLite database. Requires DatabasePath to be set.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">GetCardJson(cardId LONG)</span></td>
+                <td>Gets a card's data as JSON by its ID.</td>
+                <td><code>STRING</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">FilterByPriority(priority STRING)</span></td>
+                <td>Filters cards by priority.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">ClearFilters()</span></td>
+                <td>Clears all filters and shows all cards.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">SetCardSwimlane(cardId LONG, swimlaneId STRING)</span></td>
+                <td>Sets a card's swimlane.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">SetDatabaseConnection(databasePath STRING, password STRING)</span></td>
+                <td>Sets the database connection parameters for SQLite.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">TestDatabaseConnection()</span></td>
+                <td>Tests the database connection.</td>
+                <td><code>BYTE</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">LoadDatabase(filename STRING)</span></td>
+                <td>Loads the Kanban board from a SQLite database file. Creates the database and KanbanCards table if they don't exist.</td>
+                <td><code>BYTE</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">SaveDatabase()</span></td>
+                <td>Saves all cards to the currently loaded database. Requires LoadDatabase to be called first.</td>
+                <td><code>BYTE</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">AddColumn(id STRING, title STRING, insertIndex LONG)</span></td>
+                <td>Adds a new column to the board at the specified index.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">UpdateColumn(columnId STRING, settingsJson STRING)</span></td>
+                <td>Updates a column's settings from a JSON object.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">RemoveColumn(columnId STRING)</span></td>
+                <td>Removes a column from the board. Fails if the column contains any cards.</td>
+                <td><code>BYTE</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">GetColumnJson(columnId STRING)</span></td>
+                <td>Gets a column's data as JSON.</td>
+                <td><code>STRING</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">ReorderColumns(columnIdsJson STRING)</span></td>
+                <td>Reorders columns based on a JSON array of column IDs.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">SetColumnWipLimit(columnId STRING, limit LONG)</span></td>
+                <td>Sets the WIP (Work In Progress) limit for a column.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">ToggleColumnCollapse(columnId STRING)</span></td>
+                <td>Toggles a column's collapsed state.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">SwitchBoard(boardId STRING)</span></td>
+                <td>Switches to a different board by ID. Loads all columns and cards for the specified board.</td>
+                <td><code>BYTE</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">CreateBoard(name STRING, backgroundColor STRING)</span></td>
+                <td>Creates a new board with the specified name.</td>
+                <td><code>STRING</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">RenameBoard(boardId STRING, newName STRING)</span></td>
+                <td>Renames an existing board.</td>
+                <td><code>BYTE</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">DeleteBoard(boardId STRING)</span></td>
+                <td>Deletes a board and all its columns and cards. Cannot delete the last remaining board.</td>
+                <td><code>BYTE</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">GetBoardJson(boardId STRING)</span></td>
+                <td>Gets a specific board's data as JSON.</td>
+                <td><code>STRING</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">DuplicateBoard(sourceBoardId STRING, newName STRING, includeCards BYTE)</span></td>
+                <td>Duplicates an existing board with all its columns (optionally cards).</td>
+                <td><code>STRING</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">ReorderBoards(boardIdsJson STRING)</span></td>
+                <td>Sets the display order for boards.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">CreateLabel(name STRING, colorHex STRING)</span></td>
+                <td>Creates a new label for the current board.</td>
+                <td><code>STRING</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">UpdateLabel(labelId STRING, name STRING, colorHex STRING)</span></td>
+                <td>Updates an existing label.</td>
+                <td><code>BYTE</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">DeleteLabel(labelId STRING)</span></td>
+                <td>Deletes a label and removes it from all cards.</td>
+                <td><code>BYTE</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">AddLabelToCard(cardId LONG, labelId STRING)</span></td>
+                <td>Adds a label to a card.</td>
+                <td><code>BYTE</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">RemoveLabelFromCard(cardId LONG, labelId STRING)</span></td>
+                <td>Removes a label from a card.</td>
+                <td><code>BYTE</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">GetLabelsJson()</span></td>
+                <td>Gets all labels for the current board as JSON.</td>
+                <td><code>STRING</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">Search(query STRING)</span></td>
+                <td>Searches cards by title, description, and label names. Cards that don't match the query will be dimmed.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">ClearSearch()</span></td>
+                <td>Clears the current search and shows all cards normally.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">GetOrderDetailsJson(cardId STRING)</span></td>
+                <td>Gets complete order details for a card as JSON. Returns JSON with hasOrder boolean and full order data if exists. Includes customer, salesperson, items, and activity.</td>
+                <td><code>STRING</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">HasOrder(cardId STRING)</span></td>
+                <td>Checks if an order exists for the given card ID.</td>
+                <td><code>BYTE</code></td>
+            </tr>
+                </tbody>
+            </table>
+
+            <h2>Events</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Parameters</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+            <tr>
+                <td><span class="badge badge-event">ControlReady</span></td>
+                <td><code>none</code></td>
+                <td>Fired when WebView2 is fully initialized and ready for use.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">ErrorOccurred</span></td>
+                <td><code>errorMessage STRING</code></td>
+                <td>Fired when an error occurs.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">NavigationCompleted</span></td>
+                <td><code>url STRING, success BYTE</code></td>
+                <td>Fired when navigation completes.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">NavigationStarting</span></td>
+                <td><code>url STRING</code></td>
+                <td>Fired when navigation starts.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">CardSelected</span></td>
+                <td><code>cardId LONG, columnId STRING</code></td>
+                <td>Fired when a card is selected.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">CardDoubleClick</span></td>
+                <td><code>cardId LONG</code></td>
+                <td>Fired when a card is double-clicked.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">CardMoved</span></td>
+                <td><code>cardId LONG, sourceColumnId STRING, targetColumnId STRING, newIndex LONG</code></td>
+                <td>Fired when a card is moved to a different column or position.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">CardAdded</span></td>
+                <td><code>cardId LONG, columnId STRING</code></td>
+                <td>Fired when a card is added.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">CardRemoved</span></td>
+                <td><code>cardId LONG</code></td>
+                <td>Fired when a card is removed.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">CardUpdated</span></td>
+                <td><code>cardId LONG</code></td>
+                <td>Fired when a card is updated.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">BoardLoaded</span></td>
+                <td><code>none</code></td>
+                <td>Fired when the board data is fully loaded.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">DataSaved</span></td>
+                <td><code>success BYTE</code></td>
+                <td>Fired when data is saved to the database.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">DataLoaded</span></td>
+                <td><code>success BYTE, recordCount LONG</code></td>
+                <td>Fired when data is loaded from the database.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">ColumnAdded</span></td>
+                <td><code>columnId STRING</code></td>
+                <td>Fired when a column is added to the board.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">ColumnRemoved</span></td>
+                <td><code>columnId STRING</code></td>
+                <td>Fired when a column is removed from the board.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">ColumnUpdated</span></td>
+                <td><code>columnId STRING</code></td>
+                <td>Fired when a column's settings are updated.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">WipLimitExceeded</span></td>
+                <td><code>columnId STRING, currentCount LONG, limit LONG</code></td>
+                <td>Fired when a column exceeds its WIP limit. This is a soft warning - cards can still be added.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">ColumnReordered</span></td>
+                <td><code>columnIdsJson STRING</code></td>
+                <td>Fired when columns are reordered via drag-and-drop.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">BoardSwitched</span></td>
+                <td><code>boardId STRING, boardName STRING</code></td>
+                <td>Fired when the active board is switched.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">BoardCreated</span></td>
+                <td><code>boardId STRING, boardName STRING</code></td>
+                <td>Fired when a new board is created.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">BoardRenamed</span></td>
+                <td><code>boardId STRING, oldName STRING, newName STRING</code></td>
+                <td>Fired when a board is renamed.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">BoardDeleted</span></td>
+                <td><code>boardId STRING</code></td>
+                <td>Fired when a board is deleted.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">BoardListChanged</span></td>
+                <td><code>boardCount LONG</code></td>
+                <td>Fired when the board list changes (create, delete, reorder).</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">LabelCreated</span></td>
+                <td><code>labelId STRING, labelName STRING</code></td>
+                <td>Fired when a new label is created.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">LabelUpdated</span></td>
+                <td><code>labelId STRING, labelName STRING</code></td>
+                <td>Fired when a label is updated.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">LabelDeleted</span></td>
+                <td><code>labelId STRING</code></td>
+                <td>Fired when a label is deleted.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">OrderDetailsViewed</span></td>
+                <td><code>cardId STRING, orderId LONG</code></td>
+                <td>Fired when order details are viewed for a card.</td>
+            </tr>
+                </tbody>
+            </table>
+
+            <h2>Technical Specifications</h2>
+            <div class="section-card">
+                <p><strong>Technology Stack:</strong></p>
+                <div>
+                    <span class="tech-badge">.NET Framework 4.7.2</span>
+                    <span class="tech-badge">Win32 (x86)</span>
+                    <span class="tech-badge">RegFree COM</span>
+                    <span class="tech-badge">Apartment Threading</span>
+                </div>
+                <br><br>
+                <p><strong>COM Configuration:</strong></p>
+                <ul>
+                    <li><strong>ProgID:</strong> <code>WebKanBanCOM.WebKanBan</code></li>
+                    <li><strong>Registration:</strong> Registration-Free (no registry modifications)</li>
+                    <li><strong>Threading Model:</strong> Apartment (STA)</li>
+                    <li><strong>Platform:</strong> x86 (32-bit) for Clarion compatibility</li>
+                </ul>
+            </div>
+
+            <h2>Additional Resources</h2>
+            <div class="section-card">
+                <p>The following files are provided with this control:</p>
+                <ul>
+                    <li><code>WebKanBanCOM.methods</code> - Properties and methods reference with Clarion data types</li>
+                    <li><code>WebKanBanCOM.events</code> - Event definitions with parameters</li>
+                    <li><code>WebKanBanCOM.details</code> - Control metadata and ProgID information</li>
+                </ul>
+                <p>These files are automatically generated during the build process and provide accurate Clarion-specific implementation details.</p>
+            </div>
+
+            <div class="footer">
+                <p>Generated for Clarion Development</p>
+                <p>Registration-Free COM â€¢ No Registry Pollution â€¢ Clean Deployment</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

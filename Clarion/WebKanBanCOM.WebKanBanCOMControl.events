@@ -1,0 +1,354 @@
+﻿[Event]
+ControlReady
+[EventDescription]
+Fired when WebView2 is fully initialized and ready for use.
+[Event]
+ErrorOccurred
+[EventDescription]
+Fired when an error occurs.
+[Parameter1]
+errorMessage
+[Parameter1Type]
+STRING
+[Parameter1Description]
+Description of the error
+[Event]
+NavigationCompleted
+[EventDescription]
+Fired when navigation completes.
+[Parameter1]
+url
+[Parameter1Type]
+STRING
+[Parameter1Description]
+The URL that was navigated to
+[Parameter2]
+success
+[Parameter2Type]
+BYTE
+[Parameter2Description]
+Whether navigation succeeded
+[Event]
+NavigationStarting
+[EventDescription]
+Fired when navigation starts.
+[Parameter1]
+url
+[Parameter1Type]
+STRING
+[Parameter1Description]
+The URL being navigated to
+[Event]
+CardSelected
+[EventDescription]
+Fired when a card is selected.
+[Parameter1]
+cardId
+[Parameter1Type]
+LONG
+[Parameter1Description]
+The ID of the selected card
+[Parameter2]
+columnId
+[Parameter2Type]
+STRING
+[Parameter2Description]
+The column ID where the card is located
+[Event]
+CardDoubleClick
+[EventDescription]
+Fired when a card is double-clicked.
+[Parameter1]
+cardId
+[Parameter1Type]
+LONG
+[Parameter1Description]
+The ID of the double-clicked card
+[Event]
+CardMoved
+[EventDescription]
+Fired when a card is moved to a different column or position.
+[Parameter1]
+cardId
+[Parameter1Type]
+LONG
+[Parameter1Description]
+The ID of the moved card
+[Parameter2]
+sourceColumnId
+[Parameter2Type]
+STRING
+[Parameter2Description]
+The original column ID
+[Parameter3]
+targetColumnId
+[Parameter3Type]
+STRING
+[Parameter3Description]
+The new column ID
+[Parameter4]
+newIndex
+[Parameter4Type]
+LONG
+[Parameter4Description]
+The new position within the column
+[Event]
+CardAdded
+[EventDescription]
+Fired when a card is added.
+[Parameter1]
+cardId
+[Parameter1Type]
+LONG
+[Parameter1Description]
+The ID of the new card
+[Parameter2]
+columnId
+[Parameter2Type]
+STRING
+[Parameter2Description]
+The column ID where the card was added
+[Event]
+CardRemoved
+[EventDescription]
+Fired when a card is removed.
+[Parameter1]
+cardId
+[Parameter1Type]
+LONG
+[Parameter1Description]
+The ID of the removed card
+[Event]
+CardUpdated
+[EventDescription]
+Fired when a card is updated.
+[Parameter1]
+cardId
+[Parameter1Type]
+LONG
+[Parameter1Description]
+The ID of the updated card
+[Event]
+BoardLoaded
+[EventDescription]
+Fired when the board data is fully loaded.
+[Event]
+DataSaved
+[EventDescription]
+Fired when data is saved to the database.
+[Parameter1]
+success
+[Parameter1Type]
+BYTE
+[Parameter1Description]
+Whether the save was successful
+[Event]
+DataLoaded
+[EventDescription]
+Fired when data is loaded from the database.
+[Parameter1]
+success
+[Parameter1Type]
+BYTE
+[Parameter1Description]
+Whether the load was successful
+[Parameter2]
+recordCount
+[Parameter2Type]
+LONG
+[Parameter2Description]
+Number of records loaded
+[Event]
+ColumnAdded
+[EventDescription]
+Fired when a column is added to the board.
+[Parameter1]
+columnId
+[Parameter1Type]
+STRING
+[Parameter1Description]
+The ID of the new column
+[Event]
+ColumnRemoved
+[EventDescription]
+Fired when a column is removed from the board.
+[Parameter1]
+columnId
+[Parameter1Type]
+STRING
+[Parameter1Description]
+The ID of the removed column
+[Event]
+ColumnUpdated
+[EventDescription]
+Fired when a column's settings are updated.
+[Parameter1]
+columnId
+[Parameter1Type]
+STRING
+[Parameter1Description]
+The ID of the updated column
+[Event]
+WipLimitExceeded
+[EventDescription]
+Fired when a column exceeds its WIP limit. This is a soft warning - cards can still be added.
+[Parameter1]
+columnId
+[Parameter1Type]
+STRING
+[Parameter1Description]
+The column ID that exceeded its limit
+[Parameter2]
+currentCount
+[Parameter2Type]
+LONG
+[Parameter2Description]
+The current number of cards in the column
+[Parameter3]
+limit
+[Parameter3Type]
+LONG
+[Parameter3Description]
+The WIP limit that was exceeded
+[Event]
+ColumnReordered
+[EventDescription]
+Fired when columns are reordered via drag-and-drop.
+[Parameter1]
+columnIdsJson
+[Parameter1Type]
+STRING
+[Parameter1Description]
+JSON array of column IDs in new order
+[Event]
+BoardSwitched
+[EventDescription]
+Fired when the active board is switched.
+[Parameter1]
+boardId
+[Parameter1Type]
+STRING
+[Parameter1Description]
+The new active board ID
+[Parameter2]
+boardName
+[Parameter2Type]
+STRING
+[Parameter2Description]
+The new active board name
+[Event]
+BoardCreated
+[EventDescription]
+Fired when a new board is created.
+[Parameter1]
+boardId
+[Parameter1Type]
+STRING
+[Parameter1Description]
+The new board ID
+[Parameter2]
+boardName
+[Parameter2Type]
+STRING
+[Parameter2Description]
+The new board name
+[Event]
+BoardRenamed
+[EventDescription]
+Fired when a board is renamed.
+[Parameter1]
+boardId
+[Parameter1Type]
+STRING
+[Parameter1Description]
+The renamed board ID
+[Parameter2]
+oldName
+[Parameter2Type]
+STRING
+[Parameter2Description]
+The previous name
+[Parameter3]
+newName
+[Parameter3Type]
+STRING
+[Parameter3Description]
+The new name
+[Event]
+BoardDeleted
+[EventDescription]
+Fired when a board is deleted.
+[Parameter1]
+boardId
+[Parameter1Type]
+STRING
+[Parameter1Description]
+The deleted board ID
+[Event]
+BoardListChanged
+[EventDescription]
+Fired when the board list changes (create, delete, reorder).
+[Parameter1]
+boardCount
+[Parameter1Type]
+LONG
+[Parameter1Description]
+Total number of boards
+[Event]
+LabelCreated
+[EventDescription]
+Fired when a new label is created.
+[Parameter1]
+labelId
+[Parameter1Type]
+STRING
+[Parameter1Description]
+The new label ID
+[Parameter2]
+labelName
+[Parameter2Type]
+STRING
+[Parameter2Description]
+The new label name
+[Event]
+LabelUpdated
+[EventDescription]
+Fired when a label is updated.
+[Parameter1]
+labelId
+[Parameter1Type]
+STRING
+[Parameter1Description]
+The updated label ID
+[Parameter2]
+labelName
+[Parameter2Type]
+STRING
+[Parameter2Description]
+The updated label name
+[Event]
+LabelDeleted
+[EventDescription]
+Fired when a label is deleted.
+[Parameter1]
+labelId
+[Parameter1Type]
+STRING
+[Parameter1Description]
+The deleted label ID
+[Event]
+OrderDetailsViewed
+[EventDescription]
+Fired when order details are viewed for a card.
+[Parameter1]
+cardId
+[Parameter1Type]
+STRING
+[Parameter1Description]
+The card ID whose order was viewed
+[Parameter2]
+orderId
+[Parameter2Type]
+LONG
+[Parameter2Description]
+The order ID that was viewed

@@ -1,0 +1,82 @@
+/* Base styles for WebView2 controls */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+#container {
+    height: 100%;
+    width: 100%;
+}
+
+/* Common utility classes */
+.hidden {
+    display: none !important;
+}
+
+.flex-container {
+    display: flex;
+}
+
+.full-height {
+    height: 100%;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* Loading state */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+/* Error messages */
+.error-message {
+    color: #d32f2f;
+    padding: 10px;
+    margin: 10px;
+    border: 1px solid #d32f2f;
+    border-radius: 4px;
+    background-color: #ffebee;
+}
+
+/* Toolbar divider */
+.toolbar-divider {
+    width: 1px;
+    height: 24px;
+    background: #ddd;
+    margin: 0 12px;
+}
+
+/* Board settings gear button */
+.board-settings-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    margin-left: 4px;
+}
+
+.board-settings-btn:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: #333;
+}
+
+/* Board settings dialog buttons */
+.board-settings-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: flex-end;
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebKanBanCOM - Kanban Board</title>
+
+    <!-- DevExtreme CSS - User must provide these files -->
+    <link rel="stylesheet" href="../../js/dx.light.css">
+
+    <!-- Base styles -->
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/kanban.css">
+
+    <!-- DevExtreme JavaScript - User must provide these files -->
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/dx.all.js"></script>
+
+    <!-- DevExtreme License Key (optional - for licensed versions) -->
+    <script src="../../js/devextreme-license.js"></script>
+
+    <!-- DevExtreme configuration -->
+    <script src="../../js/dx-config.js"></script>
+
+    <style>
+        /* DevExtreme Sortable overrides for Kanban */
+        .dx-sortable-source-hidden {
+            display: none !important;
+        }
+
+        .dx-sortable-dragging {
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div id="container" class="kanban-container">
+        <!-- Toolbar -->
+        <div class="kanban-toolbar">
+            <div id="boardSelector"></div>
+            <button id="boardSettingsBtn" class="board-settings-btn" title="Edit board settings">
+                <i class="dx-icon dx-icon-edit" style="font-size: 16px;"></i>
+            </button>
+            <div class="toolbar-divider"></div>
+            <button id="filterBtn" class="toolbar-icon-btn" title="Filters">
+                <i class="dx-icon dx-icon-filter"></i>
+                <span id="filterBadge" class="filter-badge" style="display: none;">0</span>
+            </button>
+            <div class="toolbar-divider"></div>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search cards...">
+                <button id="clearSearch" title="Clear search">X</button>
+            </div>
+            <div style="flex: 1;"></div>
+            <div id="addCardButton"></div>
+        </div>
+
+        <!-- Kanban Board -->
+        <div id="kanbanBoard" class="kanban-board"></div>
+    </div>
+
+    <!-- Multi-Select Action Bar -->
+    <div id="multiSelectBar" class="multi-select-bar hidden">
+        <span class="selection-count">0 cards selected</span>
+        <div class="multi-select-actions">
+            <div id="moveToDropdown"></div>
+            <div id="assignToDropdown"></div>
+            <div id="editSelectedButton"></div>
+            <div id="deleteSelectedButton"></div>
+            <div id="clearSelectionButton"></div>
+        </div>
+    </div>
+
+    <!-- Control-specific JavaScript -->
+    <script src="app.js"></script>
+
+    <script>
+        // Communication functions for C# interop
+        // Note: sendToCSharp is defined in app.js using host object bridge
+
+        /**
+         * Handle messages from C#
+         * @param {string} messageJson - JSON string containing action and data
+         */
+        function handleCSharpMessage(messageJson) {
+            try {
+                const message = JSON.parse(messageJson);
+                const action = message.action;
+                const data = message.data;
+
+                console.log('Message received from C#:', action, data);
+
+                // Dispatch to control-specific handler if available
+                if (typeof window.onCSharpMessage === 'function') {
+                    window.onCSharpMessage(action, data);
+                } else {
+                    console.warn('No message handler defined for action:', action);
+                }
+            } catch (error) {
+                console.error('Error handling C# message:', error);
+            }
+        }
+
+        // Set up message listener
+        if (typeof chrome !== 'undefined' && chrome.webview) {
+            chrome.webview.addEventListener('message', function(event) {
+                if (typeof event.data === 'string') {
+                    handleCSharpMessage(event.data);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

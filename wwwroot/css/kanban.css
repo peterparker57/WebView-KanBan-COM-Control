@@ -1,0 +1,1611 @@
+/* Kanban Board Styles */
+
+.kanban-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #f5f7fa;
+}
+
+/* Toolbar */
+.kanban-toolbar {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    gap: 10px;
+}
+
+.kanban-toolbar .filter-label {
+    font-weight: 500;
+    color: #666;
+}
+
+.toolbar-divider {
+    width: 1px;
+    height: 24px;
+    background-color: #e0e0e0;
+}
+
+/* Filter Edit Buttons */
+.filter-edit-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    margin-left: 4px;
+    border-radius: 4px;
+    color: #5e6c84;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.filter-edit-btn:hover {
+    background-color: rgba(0, 0, 0, 0.08);
+    color: #1976d2;
+}
+
+.filter-edit-btn .dx-icon {
+    font-size: 14px;
+}
+
+/* Priority Manager Drag-and-Drop */
+.priority-item {
+    cursor: grab;
+    user-select: none;
+}
+
+.priority-item:active {
+    cursor: grabbing;
+}
+
+.priority-item.dragging {
+    opacity: 0.5;
+    background-color: #e3f2fd !important;
+}
+
+.priority-item.drag-over {
+    border-top: 2px solid #1976d2;
+    margin-top: -2px;
+}
+
+.priority-drag-handle {
+    cursor: grab;
+    color: #999;
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.priority-drag-handle:hover {
+    color: #666;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background-color: #f5f5f5;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 4px 8px;
+    transition: border-color 0.2s ease;
+}
+
+.search-container:focus-within {
+    border-color: #1976d2;
+    background-color: #fff;
+}
+
+#searchInput {
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 4px;
+    font-size: 13px;
+    width: 200px;
+    color: #172b4d;
+}
+
+#searchInput::placeholder {
+    color: #999;
+}
+
+#clearSearch {
+    background: transparent;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    padding: 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+    display: none;
+}
+
+#clearSearch:hover {
+    background-color: #e0e0e0;
+    color: #666;
+}
+
+#clearSearch.visible {
+    display: block;
+}
+
+/* Board */
+.kanban-board {
+    display: flex;
+    flex: 1;
+    overflow-x: auto;
+    padding: 15px;
+    gap: 15px;
+}
+
+/* Columns */
+.kanban-column {
+    display: flex;
+    flex-direction: column;
+    min-width: 280px;
+    max-width: 320px;
+    background-color: #ebecf0;
+    border-radius: 8px;
+    flex-shrink: 0;
+    overflow: visible;
+}
+
+.kanban-column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    font-weight: 600;
+    color: #172b4d;
+    border-bottom: 1px solid #dfe1e6;
+}
+
+.kanban-column-header .card-count {
+    background-color: #4caf50;
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.kanban-column-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+    min-height: 100px;
+}
+
+/* Cards */
+.kanban-card {
+    position: relative;
+    background-color: #fff;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    transition: box-shadow 0.2s ease, transform 0.15s ease;
+    border-left: 4px solid transparent;
+}
+
+.kanban-card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.kanban-card.selected {
+    box-shadow: 0 0 0 2px #1976d2;
+}
+
+.kanban-card.dragging {
+    opacity: 0.5;
+    transform: rotate(3deg);
+}
+
+.kanban-card-title {
+    font-size: 14px;
+    color: #172b4d;
+    margin-bottom: 8px;
+    word-wrap: break-word;
+    padding-right: 55px;
+}
+
+.card-description {
+    font-size: 12px;
+    color: #5e6c84;
+    margin-bottom: 8px;
+    line-height: 1.4;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+}
+
+/* Card Quick Action Buttons */
+.card-actions {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 10;
+}
+
+.kanban-card:hover .card-actions {
+    opacity: 1;
+}
+
+.card-action-btn {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.card-action-btn:hover {
+    background-color: #fff;
+    color: #1976d2;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.card-action-btn .dx-icon {
+    font-size: 14px;
+}
+
+.kanban-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #5e6c84;
+}
+
+.kanban-card-priority {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.kanban-card-priority:hover {
+    filter: brightness(0.9);
+}
+
+.kanban-card-priority.high {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+.kanban-card-priority.normal {
+    background-color: #fff3e0;
+    color: #ef6c00;
+}
+
+.kanban-card-priority.low {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.kanban-card-due-date {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 3px;
+    transition: background-color 0.15s ease;
+}
+
+.kanban-card-due-date:hover {
+    background-color: rgba(0, 0, 0, 0.08);
+}
+
+.kanban-card-due-date.overdue {
+    color: #c62828;
+}
+
+.kanban-card-due-date.due-soon {
+    color: #ef6c00;
+}
+
+.kanban-card-due-date-placeholder {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 3px;
+    opacity: 0;
+    color: #5e6c84;
+    font-size: 12px;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.kanban-card:hover .kanban-card-due-date-placeholder {
+    opacity: 0.5;
+}
+
+.kanban-card-due-date-placeholder:hover {
+    opacity: 1 !important;
+    background-color: rgba(0, 0, 0, 0.08);
+}
+
+
+/* Vertical Swimlane Flex Layout */
+.kanban-swimlane-grid {
+    display: flex;
+    flex-direction: column;
+    min-width: fit-content;
+}
+
+/* Column headers row */
+.kanban-swimlane-grid-header {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.kanban-swimlane-grid-header .corner-cell {
+    min-width: 150px;
+    flex-shrink: 0;
+    padding: 10px;
+    border-right: 3px solid transparent;
+    background-color: #f5f5f5;
+    border-bottom: 2px solid #ddd;
+    position: sticky;
+    left: 0;
+    z-index: 11;
+}
+
+.kanban-swimlane-grid-header .column-header {
+    min-width: 250px;
+    flex: 1;
+    padding: 10px 15px;
+    background-color: #f5f5f5;
+    font-weight: 600;
+    border-bottom: 2px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.kanban-swimlane-grid-header .column-header .card-count {
+    background-color: #4caf50;
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.kanban-swimlane-grid-header .column-header .column-count {
+    background: rgba(0,0,0,0.1);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-left: 8px;
+}
+
+/* Swimlane row - self-contained flex container */
+.kanban-swimlane-row {
+    display: flex;
+    border-bottom: 1px solid #eee;
+}
+
+/* Swimlane label (left sidebar) */
+.kanban-swimlane-label {
+    min-width: 150px;
+    flex-shrink: 0;
+    padding: 10px;
+    font-weight: 600;
+    writing-mode: horizontal-tb;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    border-right: 3px solid;
+    cursor: pointer;
+    position: sticky;
+    left: 0;
+    z-index: 5;
+}
+
+.kanban-swimlane-label .swimlane-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.kanban-swimlane-label .swimlane-toggle {
+    margin-right: 8px;
+    transition: transform 0.2s ease;
+    display: inline;
+}
+
+.kanban-swimlane-row.collapsed .swimlane-toggle {
+    transform: rotate(-90deg);
+}
+
+.kanban-swimlane-label .card-count {
+    background: rgba(0,0,0,0.15);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+/* Swimlane cell for cards */
+.kanban-swimlane-cell {
+    min-width: 250px;
+    flex: 1;
+    min-height: 120px;
+    padding: 8px;
+    background-color: #fafafa;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.kanban-swimlane-cell:hover {
+    background-color: #f5f5f5;
+}
+
+.kanban-swimlane-cell.drag-over {
+    background-color: #e3f2fd;
+}
+
+/* Collapsed swimlane row */
+.kanban-swimlane-row.collapsed .kanban-swimlane-cell {
+    display: none;
+}
+
+.kanban-swimlane-row.collapsed .kanban-swimlane-label {
+    border-bottom: 1px solid #ddd;
+}
+
+/* Legacy horizontal swimlanes (kept for backward compatibility) */
+.kanban-swimlane {
+    margin-bottom: 20px;
+}
+
+.kanban-swimlane-header {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    background-color: #fff;
+    border-bottom: 2px solid #1976d2;
+    font-weight: 600;
+    color: #172b4d;
+    cursor: pointer;
+}
+
+.kanban-swimlane-header .swimlane-toggle {
+    margin-right: 10px;
+    transition: transform 0.2s ease;
+}
+
+.kanban-swimlane-header.collapsed .swimlane-toggle {
+    transform: rotate(-90deg);
+}
+
+.kanban-swimlane-content {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    overflow-x: auto;
+}
+
+.kanban-swimlane.collapsed .kanban-swimlane-content {
+    display: none;
+}
+
+/* Drop zone highlighting */
+.kanban-column-content.drag-over {
+    background-color: #e3f2fd;
+}
+
+/* Add card button */
+.add-card-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    margin: 8px;
+    background-color: transparent;
+    border: 2px dashed #dfe1e6;
+    border-radius: 6px;
+    color: #5e6c84;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.add-card-btn:hover {
+    background-color: #dfe1e6;
+    border-color: #b3bac5;
+    color: #172b4d;
+}
+
+/* Scrollbar styling */
+.kanban-column-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.kanban-column-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.kanban-column-content::-webkit-scrollbar-thumb {
+    background-color: #c1c7d0;
+    border-radius: 3px;
+}
+
+.kanban-column-content::-webkit-scrollbar-thumb:hover {
+    background-color: #a5adba;
+}
+
+/* Filter highlight */
+.kanban-card.filtered-out {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.kanban-card.filter-hidden {
+    display: none !important;
+}
+
+/* Search highlighting */
+.kanban-card.search-match {
+    display: block;
+}
+
+.kanban-card.search-no-match {
+    opacity: 0.3;
+    transition: opacity 0.3s ease;
+}
+
+.search-highlight {
+    background-color: #ffeb3b;
+    padding: 0 2px;
+    border-radius: 2px;
+}
+
+/* Multi-Select Visual Feedback */
+.kanban-card.selected {
+    box-shadow: 0 0 0 2px #1976d2;
+    background-color: #e3f2fd;
+}
+
+/* Multi-Select Action Bar */
+.multi-select-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    background-color: #1976d2;
+    color: white;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+    animation: slideUp 0.2s ease-out;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.multi-select-bar.hidden {
+    display: none;
+}
+
+.multi-select-bar .selection-count {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.multi-select-bar .multi-select-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Column Header Actions */
+.column-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.select-all-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    opacity: 0.6;
+    transition: opacity 0.2s, background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5e6c84;
+}
+
+.select-all-btn:hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Column Header Enhancements */
+.kanban-column-header {
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+
+.kanban-column-header .column-title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.column-settings-btn,
+.column-info-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    opacity: 0.6;
+    transition: opacity 0.2s, background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+}
+
+.column-settings-btn:hover,
+.column-info-btn:hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* WIP Limit Indicators */
+.card-count {
+    transition: all 0.3s ease;
+}
+
+.card-count.wip-warning {
+    background-color: #ff9800 !important;
+    color: #fff !important;
+    animation: pulse-warning 2s infinite;
+}
+
+.card-count.wip-exceeded {
+    background-color: #f44336 !important;
+    color: #fff !important;
+    animation: pulse-exceeded 1s infinite;
+}
+
+@keyframes pulse-warning {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes pulse-exceeded {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.7);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 4px rgba(244, 67, 54, 0);
+    }
+}
+
+.kanban-column-header.wip-warning {
+    background-color: #fff3e0 !important;
+    border-bottom-color: #ff9800;
+}
+
+.kanban-column-header.wip-exceeded {
+    background-color: #ffebee !important;
+    border-bottom-color: #f44336;
+}
+
+/* Collapsed Column State */
+.kanban-column.collapsed {
+    min-width: 50px;
+    max-width: 50px;
+}
+
+.kanban-column.collapsed .kanban-column-header {
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    padding: 0;
+    height: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background: #f5f6f8;
+}
+
+.kanban-column.collapsed .kanban-column-header .column-title {
+    writing-mode: vertical-rl;
+    flex: 1;
+    padding: 12px 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kanban-column.collapsed .column-header-actions {
+    order: -1;
+    flex-direction: row;
+    justify-content: center;
+    padding: 12px 8px;
+    background-color: var(--column-header-bg);
+    border-bottom: 1px solid #dfe1e6;
+}
+
+.kanban-column.collapsed .kanban-column-content {
+    display: none;
+}
+
+.kanban-column.collapsed .column-settings-btn,
+.kanban-column.collapsed .column-info-btn,
+.kanban-column.collapsed .select-all-btn {
+    display: none;
+}
+
+/* Add Column Button */
+.add-column-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 200px;
+    max-width: 200px;
+    min-height: 150px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 2px dashed #b3bac5;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #5e6c84;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.add-column-btn:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+    border-color: #1976d2;
+    color: #1976d2;
+}
+
+.add-column-btn span {
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* Column Settings Dialog Enhancements */
+.dx-popup-content .dx-form-group-caption {
+    font-size: 14px;
+    font-weight: 600;
+    color: #172b4d;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 15px;
+}
+
+/* Info tooltip styling */
+.column-info-btn[title] {
+    position: relative;
+}
+
+.column-info-btn:hover::after {
+    content: attr(title);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    max-width: 200px;
+    white-space: normal;
+    z-index: 1000;
+    margin-top: 5px;
+}
+
+/* Column drag handle */
+.kanban-column-header::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: transparent;
+    transition: background-color 0.2s;
+}
+
+.kanban-column:hover .kanban-column-header::before {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* Collapsed column expand indicator */
+.kanban-column.collapsed .card-count {
+    writing-mode: horizontal-tb;
+}
+
+/* Custom header colors support */
+.kanban-column {
+    --column-header-bg: #ebecf0;
+}
+
+.kanban-column-header {
+    background-color: var(--column-header-bg);
+}
+
+/* Animation for WIP exceeded */
+.kanban-column-header.wip-exceeded::after {
+    content: '⚠️ Over limit!';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #f44336;
+    color: white;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    animation: fadeInOut 3s infinite;
+    z-index: 10;
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Column delete warning state */
+.kanban-column.delete-warning {
+    outline: 2px dashed #f44336;
+    outline-offset: -2px;
+}
+
+/* Responsive adjustments for column settings */
+@media (max-width: 600px) {
+    .kanban-column.collapsed {
+        min-width: 40px;
+        max-width: 40px;
+    }
+
+    .add-column-btn {
+        min-width: 150px;
+        max-width: 150px;
+    }
+}
+
+/* ============================================
+   Column Drag-and-Drop
+   ============================================ */
+
+.kanban-column-header {
+    cursor: grab;
+}
+
+.kanban-column-header:active {
+    cursor: grabbing;
+}
+
+.kanban-column.column-dragging {
+    opacity: 0.5;
+    transform: rotate(1deg);
+}
+
+.kanban-column.column-drag-over {
+    border-left: 3px solid #1976d2;
+    margin-left: -3px;
+}
+
+/* ============================================
+   Lasso Selection
+   ============================================ */
+
+/* Selection rectangle overlay - fixed position for cross-column selection */
+.lasso-selection-rect {
+    position: fixed;
+    border: 2px dashed #1976d2;
+    background-color: rgba(25, 118, 210, 0.1);
+    pointer-events: none;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+/* Board state during lasso operation */
+.kanban-board.lasso-active {
+    cursor: crosshair;
+    user-select: none;
+}
+
+/* Cards being previewed for selection during lasso drag */
+.kanban-card.lasso-preview {
+    box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.5);
+    background-color: rgba(227, 242, 253, 0.5);
+}
+
+/* ============================================
+   Due Date Warnings - Card Level Styling
+   ============================================ */
+
+/* Overdue cards - Red/danger styling */
+.kanban-card.due-date-overdue {
+    background-color: #ffebee;
+    border-left-color: #c62828 !important;
+}
+
+.kanban-card.due-date-overdue:hover {
+    box-shadow: 0 4px 8px rgba(198, 40, 40, 0.25);
+}
+
+/* Warning cards - Yellow/orange styling for cards due within 3 days */
+.kanban-card.due-date-warning {
+    background-color: #fff3e0;
+    border-left-color: #ef6c00 !important;
+}
+
+.kanban-card.due-date-warning:hover {
+    box-shadow: 0 4px 8px rgba(239, 108, 0, 0.25);
+}
+
+/* OK cards - Normal/green styling for cards with due dates further out */
+.kanban-card.due-date-ok {
+    background-color: #f1f8e9;
+    border-left-color: #4caf50 !important;
+}
+
+.kanban-card.due-date-ok:hover {
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.25);
+}
+
+/* ============================================
+   Labels/Tags
+   ============================================ */
+
+/* Container for labels on a card */
+.card-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+/* Individual label pill */
+.label-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #fff;
+    background-color: #808080;
+    white-space: nowrap;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+    cursor: pointer;
+}
+
+.label-pill:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+}
+
+/* Label pill with remove button */
+.label-pill .remove-label {
+    margin-left: 4px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    transition: color 0.15s ease;
+}
+
+.label-pill .remove-label:hover {
+    color: #fff;
+}
+
+/* Label manager dialog styles */
+.label-manager-dialog .label-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.label-manager-dialog .label-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    background-color: #f5f5f5;
+    transition: background-color 0.2s ease;
+}
+
+.label-manager-dialog .label-item:hover {
+    background-color: #e8e8e8;
+}
+
+.label-manager-dialog .label-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.label-manager-dialog .label-color-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.label-manager-dialog .label-info {
+    flex: 1;
+}
+
+.label-manager-dialog .label-name {
+    font-weight: 500;
+    color: #172b4d;
+}
+
+.label-manager-dialog .label-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Label selector in card dialog */
+.label-selector {
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 8px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    margin-top: 8px;
+}
+
+.label-selector-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 8px;
+    margin-bottom: 4px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.label-selector-item:hover {
+    background-color: #e8e8e8;
+}
+
+.label-selector-item input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+.label-selector-item .label-color-indicator {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    margin-right: 8px;
+    border: 1px solid #ddd;
+}
+
+.label-selector-item .label-name-text {
+    flex: 1;
+    font-size: 13px;
+    color: #172b4d;
+}
+
+/* Label filter dropdown */
+.label-filter-dropdown {
+    min-width: 180px;
+}
+
+/* Empty state for label manager */
+.label-manager-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: #5e6c84;
+}
+
+.label-manager-empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.label-manager-empty-text {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   Order Details Sidebar
+   ============================================ */
+
+/* Sidebar Overlay */
+.order-sidebar-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.35);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.order-sidebar-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Sidebar Panel */
+.order-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 450px;
+    height: 100%;
+    background-color: #fff;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.order-sidebar.open {
+    transform: translateX(0);
+}
+
+/* Sidebar Header */
+.order-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background-color: #1976d2;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.order-sidebar-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.order-sidebar-close {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.order-sidebar-close:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Sidebar Content */
+.order-sidebar-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+/* Section Styling */
+.order-section {
+    margin-bottom: 24px;
+}
+
+.order-section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1976d2;
+    margin-bottom: 12px;
+}
+
+.order-section-header h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #172b4d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.order-section-header .dx-icon {
+    color: #1976d2;
+    font-size: 16px;
+}
+
+/* Data Fields */
+.order-field {
+    display: flex;
+    padding: 6px 0;
+    font-size: 13px;
+}
+
+.order-field-label {
+    flex: 0 0 120px;
+    color: #5e6c84;
+    font-weight: 500;
+}
+
+.order-field-value {
+    flex: 1;
+    color: #172b4d;
+}
+
+/* Status Badge */
+.order-status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.order-status.pending { background-color: #fff3e0; color: #ef6c00; }
+.order-status.processing { background-color: #e3f2fd; color: #1976d2; }
+.order-status.shipped { background-color: #e8f5e9; color: #2e7d32; }
+.order-status.completed { background-color: #f3e5f5; color: #7b1fa2; }
+.order-status.cancelled { background-color: #ffebee; color: #c62828; }
+
+/* Line Items Table */
+.order-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.order-items-table th {
+    background-color: #f5f7fa;
+    padding: 8px;
+    text-align: left;
+    font-weight: 600;
+    color: #5e6c84;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.order-items-table td {
+    padding: 8px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #172b4d;
+}
+
+.order-items-table .amount {
+    text-align: right;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.order-items-total {
+    font-weight: 600;
+    background-color: #f9f9f9;
+}
+
+/* Activity Timeline */
+.activity-timeline {
+    position: relative;
+    padding-left: 20px;
+}
+
+.activity-timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #e0e0e0;
+}
+
+.activity-item {
+    position: relative;
+    padding-bottom: 16px;
+}
+
+.activity-item::before {
+    content: '';
+    position: absolute;
+    left: -17px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #1976d2;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #e0e0e0;
+}
+
+.activity-item.status_change::before { background-color: #4caf50; }
+.activity-item.note_added::before { background-color: #ff9800; }
+.activity-item.created::before { background-color: #9c27b0; }
+
+.activity-description {
+    font-size: 13px;
+    color: #172b4d;
+    margin-bottom: 4px;
+}
+
+.activity-meta {
+    font-size: 11px;
+    color: #5e6c84;
+}
+
+/* No Order State */
+.order-sidebar-no-order {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+    color: #5e6c84;
+}
+
+.order-sidebar-no-order .dx-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    color: #ccc;
+}
+
+.order-sidebar-no-order p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .order-sidebar {
+        width: 100%;
+    }
+}
+
+/* ============================================
+   Filter Button & Popup Styles
+   ============================================ */
+
+/* Toolbar icon button */
+.toolbar-icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #5e6c84;
+    transition: all 0.2s ease;
+}
+
+.toolbar-icon-btn:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+    border-color: #bdbdbd;
+    color: #1976d2;
+}
+
+.toolbar-icon-btn .dx-icon {
+    font-size: 18px;
+}
+
+/* Filter badge */
+.filter-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    background-color: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Filter popup content */
+.filter-popup-content {
+    padding: 0;
+}
+
+.filter-popup-section {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.filter-popup-section:last-child {
+    border-bottom: none;
+}
+
+.filter-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.filter-section-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.filter-manage-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    color: #5e6c84;
+    transition: all 0.15s ease;
+}
+
+.filter-manage-btn:hover {
+    background-color: rgba(0, 0, 0, 0.08);
+    color: #1976d2;
+}
+
+.filter-manage-btn .dx-icon {
+    font-size: 14px;
+}
+
+/* Filter options */
+.filter-priority-options,
+.filter-label-options,
+.filter-behavior-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filter-radio-option,
+.filter-checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    margin: 0 -8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #333;
+    transition: background-color 0.15s ease;
+}
+
+.filter-radio-option:hover,
+.filter-checkbox-option:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+.filter-radio-option input[type="radio"],
+.filter-checkbox-option input[type="checkbox"] {
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Priority indicator in filter */
+.priority-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+/* Label color box in filter */
+.label-color-box {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.filter-no-items {
+    color: #999;
+    font-size: 12px;
+    font-style: italic;
+    padding: 4px 0;
+}
+
+/* Filter behavior section */
+.filter-behavior-section {
+    background-color: #f9f9f9;
+}
+
+.filter-behavior-options {
+    flex-direction: row;
+    gap: 16px;
+}
+
+/* Filter actions */
+.filter-popup-actions {
+    padding: 12px 16px;
+    background-color: #f5f5f5;
+    border-top: 1px solid #e0e0e0;
+}
+
+.filter-clear-btn {
+    width: 100%;
+    padding: 8px 16px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #5e6c84;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.filter-clear-btn:hover {
+    background-color: #f5f5f5;
+    border-color: #bdbdbd;
+    color: #333;
+}

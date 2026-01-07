@@ -1,0 +1,189 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- ClarionCOMHome: Path to global ClarionCOM installation. Falls back to %APPDATA%\ClarionCOM -->
+    <ClarionCOMHome Condition="'$(ClarionCOMHome)' == ''">$(APPDATA)\ClarionCOM</ClarionCOMHome>
+
+    <!-- Target Framework - must be .NET Framework 4.7.2 for COM support -->
+    <TargetFramework>net472</TargetFramework>
+
+    <!-- Enable Windows Forms (required for UserControl-based controls) -->
+    <UseWindowsForms>true</UseWindowsForms>
+
+    <!-- CRITICAL: Must be x86 for 32-bit Clarion -->
+    <PlatformTarget>x86</PlatformTarget>
+
+    <!-- Output as a library (DLL) -->
+    <OutputType>Library</OutputType>
+
+    <!-- Runtime identifier for 32-bit Windows -->
+    <RuntimeIdentifier>win-x86</RuntimeIdentifier>
+
+    <!-- COM configuration for RegFree COM -->
+    <!-- NOTE: We do NOT use EnableComInterop because it generates unwanted .tlb files -->
+    <!-- We use the .manifest file for COM registration instead -->
+
+    <!-- Make assembly COM-visible -->
+    <ComVisible>true</ComVisible>
+
+    <!-- Use manual AssemblyInfo.cs -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <!-- NuGet Package References -->
+  <ItemGroup>
+    <!-- WebView2 Runtime for embedded Chromium browser control -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3595.46" />
+
+    <!-- JSON serialization for JS interop -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+
+    <!-- SQLite database support -->
+    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.118" />
+  </ItemGroup>
+
+  <!-- CRITICAL: Exclude Template folder from compilation -->
+  <!-- This prevents duplicate assembly attributes when COMTemplate is copied to a project -->
+  <ItemGroup>
+    <Compile Remove="Template\**\*" />
+    <None Remove="Template\**\*" />
+    <Content Remove="Template\**\*" />
+    <EmbeddedResource Remove="Template\**\*" />
+  </ItemGroup>
+
+  <!-- Include wwwroot content files -->
+  <ItemGroup>
+    <Content Include="wwwroot\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- Deploy path is at parent level (outside Template folder) -->
+    <ClarionDeployPath>$(ProjectDir)Clarion\</ClarionDeployPath>
+  </PropertyGroup>
+
+  <!-- AUTO VERSION SYNC: Check for existing WebView2 DLLs and sync version before build -->
+  <!-- This prevents version mismatch errors when multiple WebView2 controls are used together -->
+  <Target Name="SyncWebView2Version" BeforeTargets="Restore;Build">
+    <PropertyGroup>
+      <VersionCheckScript>$(ClarionCOMHome)\scripts\check-webview2-version.ps1</VersionCheckScript>
+      <ClarionEnvScript>$(ClarionCOMHome)\scripts\clarion-env.ps1</ClarionEnvScript>
+    </PropertyGroup>
+
+    <!-- Only run if the script exists and Clarion path is configured -->
+    <Exec Command="powershell -ExecutionPolicy Bypass -Command &quot;$clarionPath = &amp; '$(ClarionEnvScript)' read 2>$null; if ($clarionPath -and $clarionPath -ne 'NOT_CONFIGURED' -and (Test-Path '$(VersionCheckScript)')) { &amp; '$(VersionCheckScript)' -CsprojPath '$(MSBuildProjectFullPath)' -ClarionPath $clarionPath } else { Write-Host 'WebView2 version check skipped (Clarion path not configured or script not found)' -ForegroundColor Gray }&quot;"
+          IgnoreExitCode="true"
+          ConsoleToMSBuild="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="VersionCheckOutput" />
+    </Exec>
+
+    <Message Text="WebView2 Version Check: $(VersionCheckOutput)" Importance="high" Condition="'$(VersionCheckOutput)' != ''" />
+  </Target>
+
+  <!-- Deploy DLL, WebView2 dependencies, and wwwroot to Clarion folder -->
+  <Target Name="DeployClarionFiles" AfterTargets="Build">
+    <ItemGroup>
+      <!-- Main DLL and manifest -->
+      <ClarionFiles Include="$(OutputPath)$(AssemblyName).dll" />
+      <ClarionFiles Include="$(OutputPath)$(AssemblyName).manifest" Condition="Exists('$(OutputPath)$(AssemblyName).manifest')" />
+
+      <!-- WebView2 native dependencies -->
+      <ClarionFiles Include="$(OutputPath)Microsoft.Web.WebView2.Core.dll" />
+      <ClarionFiles Include="$(OutputPath)Microsoft.Web.WebView2.WinForms.dll" />
+      <ClarionFiles Include="$(OutputPath)WebView2Loader.dll" />
+
+      <!-- JSON library -->
+      <ClarionFiles Include="$(OutputPath)Newtonsoft.Json.dll" />
+
+      <!-- SQLite library -->
+      <ClarionFiles Include="$(OutputPath)System.Data.SQLite.dll" />
+
+      <!-- SQLite native interop DLL (x86 for 32-bit Clarion) -->
+      <ClarionFiles Include="$(OutputPath)x86\SQLite.Interop.dll" />
+
+      <!-- Batch file to create wwwroot folder structure -->
+      <ClarionFiles Include="$(ProjectDir)create-wwwroot-folders.bat" Condition="Exists('$(ProjectDir)create-wwwroot-folders.bat')" />
+    </ItemGroup>
+
+    <MakeDir Directories="$(ClarionDeployPath)" Condition="!Exists('$(ClarionDeployPath)')" />
+    <MakeDir Directories="$(ClarionDeployPath)wwwroot" Condition="!Exists('$(ClarionDeployPath)wwwroot')" />
+
+    <!-- Copy DLLs and manifest -->
+    <Copy SourceFiles="@(ClarionFiles)"
+          DestinationFolder="$(ClarionDeployPath)"
+          SkipUnchangedFiles="true" />
+
+    <!-- Copy wwwroot folder using robocopy for reliable recursive copy -->
+    <Exec Command="robocopy &quot;$(OutputPath)wwwroot&quot; &quot;$(ClarionDeployPath)wwwroot&quot; /E /NFL /NDL /NJH /NJS /NC /NS"
+          IgnoreExitCode="true"
+          Condition="Exists('$(OutputPath)wwwroot')" />
+
+    <Message Text="Deployed COM control files to $(ClarionDeployPath)" Importance="high" />
+    <Message Text="Deployed wwwroot content to $(ClarionDeployPath)wwwroot" Importance="high" Condition="Exists('$(OutputPath)wwwroot')" />
+  </Target>
+
+  <!-- Generate Clarion metadata files (.header, .details, .events, .methods) using ProgID-based naming -->
+  <Target Name="GenerateClarionMetadata" AfterTargets="DeployClarionFiles">
+    <PropertyGroup>
+      <!-- Scripts are in ClarionCOMHome\scripts folder -->
+      <MetadataScriptPath>$(ClarionCOMHome)\scripts\GenerateClarionMetadata.ps1</MetadataScriptPath>
+      <MetadataProjectDir>$(ProjectDir.TrimEnd('\'))</MetadataProjectDir>
+      <MetadataDeployPath>$(ClarionDeployPath.TrimEnd('\'))</MetadataDeployPath>
+    </PropertyGroup>
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -Command &quot;&amp; { &amp; '$(MetadataScriptPath)' -ProjectDir '$(MetadataProjectDir)' -AssemblyName '$(AssemblyName)' -ClarionDeployPath '$(MetadataDeployPath)' }&quot;" />
+    <Message Text="Generated Clarion metadata files (.header, .details, .events, .methods) with ProgID-based naming" Importance="high" />
+  </Target>
+
+  <!-- Generate COM manifest file for RegFree COM -->
+  <Target Name="GenerateManifestFile" AfterTargets="GenerateClarionMetadata">
+    <PropertyGroup>
+      <!-- Manifest template is in Template folder (same as .csproj) -->
+      <ManifestSource>$(ProjectDir)WebKanBanCOMControl.manifest</ManifestSource>
+      <ManifestDest>$(ClarionDeployPath)$(AssemblyName).manifest</ManifestDest>
+    </PropertyGroup>
+
+    <!-- Copy and update the manifest file -->
+    <Copy SourceFiles="$(ManifestSource)" DestinationFiles="$(ManifestDest)" SkipUnchangedFiles="false" />
+
+    <Message Text="Generated manifest file: $(ManifestDest)" Importance="high" />
+    <Message Text="Note: Manifest file uses template GUIDs. When creating a new control, Claude will update these with actual GUIDs." Importance="high" />
+  </Target>
+
+
+  <!-- Parse COM interface files to extract properties, methods, and events -->
+  <Target Name="ParseCOMInterface" AfterTargets="GenerateManifestFile">
+    <Exec Command="powershell -ExecutionPolicy Bypass -File &quot;$(ClarionCOMHome)\scripts\ParseCOMInterface.ps1&quot; -ProjectDir &quot;$(ProjectDir)&quot;" />
+    <Message Text="Parsed COM interface files for documentation" Importance="high" />
+  </Target>
+
+  <!-- Generate README.html documentation for Clarion folder -->
+  <Target Name="GenerateReadmeHtml" AfterTargets="ParseCOMInterface">
+    <PropertyGroup>
+      <ReadmeFile>$(ClarionDeployPath)readme_$(AssemblyName).html</ReadmeFile>
+      <ParsedDataFile>$(ProjectDir)ParsedInterface.json</ParsedDataFile>
+    </PropertyGroup>
+
+    <!-- Generate README with dynamic content using PowerShell script from ClarionCOMHome\scripts -->
+    <Exec Command="powershell -ExecutionPolicy Bypass -File &quot;$(ClarionCOMHome)\scripts\GenerateReadmeHTML.ps1&quot; -ParsedDataFile &quot;$(ParsedDataFile)&quot; -OutputFile &quot;$(ReadmeFile)&quot; -AssemblyName &quot;$(AssemblyName)&quot;" />
+
+    <Message Text="Generated README.html with dynamic content: $(ReadmeFile)" Importance="high" />
+  </Target>
+
+  <!-- AUTO-DEPLOY: Copy all files to Clarion installation (if configured) -->
+  <!-- DLLs go to accessory\bin\, other files (manifest, metadata) go to accessory\resources\ -->
+  <!-- wwwroot goes to accessory\resources\wwwroot\ -->
+  <Target Name="DeployToClarionInstallation" AfterTargets="GenerateReadmeHtml">
+    <PropertyGroup>
+      <CopyScript>$(ClarionCOMHome)\scripts\copy-to-clarion.ps1</CopyScript>
+      <ClarionEnvScript>$(ClarionCOMHome)\scripts\clarion-env.ps1</ClarionEnvScript>
+    </PropertyGroup>
+
+    <!-- This target automatically copies all files from Project\Clarion to the Clarion installation -->
+    <!-- DLLs to accessory\bin\, other files to accessory\resources\, wwwroot to accessory\resources\wwwroot\ -->
+    <Exec Command="powershell -ExecutionPolicy Bypass -Command &quot;$clarionPath = &amp; '$(ClarionEnvScript)' read; if ($clarionPath -and $clarionPath -ne 'NOT_CONFIGURED') { &amp; '$(CopyScript)' -ProjectFolder '$(ClarionDeployPath.TrimEnd('\'))' -ClarionPath $clarionPath -Target 'accessory' } else { Write-Host 'Clarion path not configured - skipping auto-deploy. Run /ClarionCOM to configure.' -ForegroundColor Yellow }&quot;"
+          IgnoreExitCode="true" />
+  </Target>
+
+
+</Project>

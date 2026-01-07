@@ -1,0 +1,10 @@
+﻿[FriendlyName]
+WebKanBanCOMControl
+[ProgID]
+WebKanBanCOM.WebKanBanCOMControl
+[FilenameNoExtenstion]
+WebKanBanCOM
+[Description]
+Host object for JavaScript to C# communication.
+[ObjectName]
+WebKanBanCOM_WebKanBanCOMControl
